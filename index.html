@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-br" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PÁSCOA | CHOCOSTORE</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --primary: #4B2C20; 
+            --bg-site: #FFFFFF; 
+            --detail-color: #D4BFA9; 
+            --text-dark: #2C1A14;
+            --border-color: rgba(75, 44, 32, 0.15);
+            --green-btn: #2E7D32;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { margin: 0; font-family: 'Inter', sans-serif; background: var(--bg-site); color: var(--text-dark); }
+
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: #1a0d00; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--border-color); }
+        .brand-logo { height: 55px; width: auto; margin: 0 auto; display: block; }
+        .icon-btn { font-size: 20px; cursor: pointer; color: #FFFFFF; background: none; border: none; }
+
+        .cep-container { background: #fff; padding: 20px; border-bottom: 1px solid var(--border-color); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .cep-box { display: flex; width: 100%; max-width: 400px; border: 2px solid var(--detail-color); border-radius: 8px; overflow: hidden; background: #fff; }
+        .cep-box input { border: none; padding: 12px; outline: none; width: 100%; font-size: 14px; background: transparent; color: var(--primary); }
+        .cep-box button { background: var(--primary); color: white; border: none; padding: 0 20px; font-weight: bold; cursor: pointer; }
+        .gps-btn { font-size: 11px; color: var(--primary); background: none; border: none; text-decoration: underline; cursor: pointer; font-weight: 700; margin-top: 5px; }
+
+        .delivery-info { display: none; width: 100%; max-width: 400px; padding: 12px; border-radius: 8px; background: #fff; border: 1px solid rgba(234, 29, 44, 0.3); margin-top: 10px; align-items: center; gap: 12px; }
+        .ifood-logo { width: 45px; height: auto; border-radius: 50%; }
+        .delivery-text { font-size: 11px; color: var(--primary); line-height: 1.4; }
+
+        .container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 15px; max-width: 1000px; margin: 0 auto; }
+        .product { background: #fff; border-radius: 12px; padding: 12px; border: 2px solid var(--detail-color); display: flex; flex-direction: column; position: relative; cursor: pointer; }
+        .product-img { width: 100%; aspect-ratio: 1/1; object-fit: contain; margin-bottom: 10px; mix-blend-mode: multiply; }
+        .product h4 { margin: 0 0 12px; font-size: 11px; font-weight: 700; color: #4B2C20; text-transform: uppercase; min-height: 30px; line-height: 1.2; }
+        .price-old { color: rgba(75, 44, 32, 0.5); text-decoration: line-through; font-size: 11px; display: block; }
+        .price { color: var(--text-dark); font-size: 20px; font-weight: 800; display: block; margin-bottom: 10px; }
+        .stock-tag { background: #FFE5E5; color: #D32F2F; font-size: 9px; font-weight: 800; padding: 6px; border-radius: 6px; text-align: left; display: flex; align-items: center; gap: 4px; }
+
+        .page { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; z-index: 1500; overflow-y: auto; padding-bottom: 40px; }
+        .page.active { display: block; }
+        .back-btn { padding: 20px; font-size: 13px; color: var(--primary); text-transform: uppercase; cursor: pointer; font-weight: 800; }
+        
+        .detail-card { background: #fff; margin: 0 15px; padding: 20px; border-radius: 15px; border: 1px solid var(--border-color); }
+        .detail-img { width: 100%; max-width: 300px; display: block; margin: 0 auto 20px; mix-blend-mode: multiply; }
+        .oferta-badge { background: #FFF9C4; border: 1px dashed #FBC02D; border-radius: 8px; padding: 12px; margin-bottom: 20px; font-size: 13px; color: #4B2C20; }
+
+        .btn-aproveitar { background: #2E7D32; color: white; border: none; padding: 20px; border-radius: 10px; width: 100%; font-size: 16px; font-weight: 800; cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+
+        .checkout-container { padding: 20px; max-width: 500px; margin: 20px 15px; background: #fff; border-radius: 15px; border: 2px solid var(--detail-color); }
+        .checkout-input { width: 100%; padding: 14px; border: 1px solid var(--primary); border-radius: 8px; font-size: 15px; margin-bottom: 15px; background: transparent; color: var(--primary); }
+        .field-label { display: block; font-size: 10px; font-weight: 800; color: var(--primary); margin-bottom: 5px; text-transform: uppercase; }
+
+        footer { padding: 40px 20px; text-align: center; color: var(--primary); font-size: 10px; line-height: 1.6; border-top: 1px solid var(--border-color); margin-top: 20px; background: #fff; }
+        .payment-icons { font-size: 20px; margin-bottom: 15px; opacity: 0.7; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <button class="icon-btn"><i class="fa-solid fa-bars"></i></button>
+        <img src="https://cdn.sistemawbuy.com.br/arquivos/c30f3cdb5ede193830560f4c44f96b28/produtos/649792034b174/logo-fundo-escuro-6497920422400.png" class="brand-logo" alt="Logo">
+        <button class="icon-btn" onclick="openPage('checkout-page')"><i class="fa-solid fa-cart-shopping"></i></button>
+    </header>
+
+    <div class="cep-container">
+        <div class="cep-box">
+            <input type="tel" id="cep-topo" placeholder="Digite seu CEP" maxlength="9">
+            <button onclick="validarCEP()">OK</button>
+        </div>
+        <button class="gps-btn" onclick="buscarGPS()"><i class="fa-solid fa-location-arrow"></i> Ativar localização automática</button>
+        
+        <div id="delivery-msg" class="delivery-info">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTdz0dcXoY21AH6kc8iJUGkxjno1gGPaFvIfcdlUJGng&s=10" class="ifood-logo">
+            <div class="delivery-text">
+                <span id="cidade-txt"><b>Loja Parceira Disponível!</b></span><br>
+                Entrega via iFood: <b>30 - 50 min</b>
+            </div>
+        </div>
+    </div>
+
+    <div id="home-content">
+        <div class="container">
+            <div class="product" onclick="verDetalhes('Ovo laCreme ao Leite 348g', '9,90', '109,90', 'https://www.cacaushow.com.br/on/demandware.static/-/Sites-masterCatalog_CacauShow/default/dwc3d017f4/medium/1003503_1.png')">
+                <img src="https://www.cacaushow.com.br/on/demandware.static/-/Sites-masterCatalog_CacauShow/default/dwc3d017f4/medium/1003503_1.png" class="product-img">
+                <h4>Ovo laCreme ao Leite 348g</h4>
+                <span class="price-old">R$ 109,90</span>
+                <span class="price">R$ 9,90</span>
+                <div class="stock-tag">⚡ APENAS 5 UNIDADES RESTANTES</div>
+            </div>
+
+            <div class="product" onclick="verDetalhes('Ovo laCreme Pistache 348g', '9,90', '129,90', 'https://www.cacaushow.com.br/on/demandware.static/-/Sites-masterCatalog_CacauShow/default/dw6b8e13be/medium/1003823_1.png')">
+                <img src="https://www.cacaushow.com.br/on/demandware.static/-/Sites-masterCatalog_CacauShow/default/dw6b8e13be/medium/1003823_1.png" class="product-img">
+                <h4>Ovo laCreme Pistache 348g</h4>
+                <span class="price-old">R$ 129,90</span>
+                <span class="price">R$ 9,90</span>
+                <div class="stock-tag">⚡ APENAS 5 UNIDADES RESTANTES</div>
+            </div>
+
+            <div class="product" onclick="verDetalhes('Ovo laCreme Branco 348g', '9,90', '109,90', 'https://www.cacaushow.com.br/on/demandware.static/-/Sites-masterCatalog_CacauShow/default/dwa89702f1/medium/1003504_1.png')">
+                <img src="https://www.cacaushow.com.br/on/demandware.static/-/Sites-masterCatalog_CacauShow/default/dwa89702f1/medium/1003504_1.png" class="product-img">
+                <h4>Ovo laCreme Branco 348g</h4>
+                <span class="price-old">R$ 109,90</span>
+                <span class="price">R$ 9,90</span>
+                <div class="stock-tag">⚡ APENAS 5 UNIDADES RESTANTES</div>
+            </div>
+
+            <div class="product" onclick="verDetalhes('Pelúcia Animadinha Ursinhos Carinhosos', '9,90', '149,90', 'https://www.cacaushow.com.br/on/demandware.static/-/Sites-masterCatalog_CacauShow/default/dw49ea3928/small/1003908_1.png')">
+                <img src="https://www.cacaushow.com.br/on/demandware.static/-/Sites-masterCatalog_CacauShow/default/dw49ea3928/small/1003908_1.png" class="product-img">
+                <h4>Pelúcia Animadinha Ursinhos Carinhosos</h4>
+                <span class="price-old">R$ 149,90</span>
+                <span class="price">R$ 9,90</span>
+                <div class="stock-tag">⚡ APENAS 5 UNIDADES RESTANTES</div>
+            </div>
+
+            <div class="product" onclick="verDetalhes('Ovo Pelúcia Bob Esponja 170g', '9,90', '139,90', 'https://www.cacaushow.com.br/on/demandware.static/-/Sites-masterCatalog_CacauShow/default/dw73b13cd0/medium/1003960_1.png')">
+                <img src="https://www.cacaushow.com.br/on/demandware.static/-/Sites-masterCatalog_CacauShow/default/dw73b13cd0/medium/1003960_1.png" class="product-img">
+                <h4>Ovo Pelúcia Bob Esponja 170g</h4>
+                <span class="price-old">R$ 139,90</span>
+                <span class="price">R$ 9,90</span>
+                <div class="stock-tag">⚡ APENAS 5 UNIDADES RESTANTES</div>
+            </div>
+
+            <div class="product" onclick="verDetalhes('Pelúcia Zangadinho Ursinhos Carinhosos', '9,90', '149,90', 'https://www.cacaushow.com.br/on/demandware.static/-/Sites-masterCatalog_CacauShow/default/dwfba6a2ac/medium/1003909_1.png')">
+                <img src="https://www.cacaushow.com.br/on/demandware.static/-/Sites-masterCatalog_CacauShow/default/dwfba6a2ac/medium/1003909_1.png" class="product-img">
+                <h4>Pelúcia Zangadinho Ursinhos Carinhosos</h4>
+                <span class="price-old">R$ 149,90</span>
+                <span class="price">R$ 9,90</span>
+                <div class="stock-tag">⚡ APENAS 5 UNIDADES RESTANTES</div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="payment-icons">
+                <i class="fa-brands fa-pix"></i> <i class="fa-brands fa-cc-visa"></i> <i class="fa-brands fa-cc-mastercard"></i>
+            </div>
+            © Copyright 2026. Todos os direitos reservados. | Cacau Comércio Eletrônico LTDA 32.143.933/0002-05. | Endereço: Avenida Helio Ossamu Daikuara, 1445 Bairro Jardim Vista Alegre Município Embu das Artes - SP CEP: 06807-000
+        </footer>
+    </div>
+
+    <div id="product-detail" class="page">
+        <div class="back-btn" onclick="closePage()"><i class="fa-solid fa-chevron-left"></i> VOLTAR PARA A LOJA</div>
+        <div class="detail-card">
+            <img id="detail-img" src="" class="detail-img">
+            <h2 id="detail-title" style="margin-bottom:15px; font-size: 18px;"></h2>
+            <div class="oferta-badge">
+                ⚠️ <b>OFERTA DE PÁSCOA: De <span id="p-antigo" style="text-decoration:line-through"></span> por apenas R$ 9,90</b>
+            </div>
+            <p style="font-size:14px; line-height:1.5; color:var(--primary); margin-bottom:25px;">
+                Aproveite a cremosidade do chocolate mais amado do Brasil por um preço simbólico. <b>Estoque limitado devido à alta demanda!</b>
+            </p>
+            <div style="font-size: 11px; color: var(--primary); opacity: 0.7;">Preço final no PIX:</div>
+            <div style="font-size: 32px; font-weight: 900; color: #2E7D32; margin-bottom: 25px;">R$ 9,90</div>
+            <button class="btn-aproveitar" onclick="openPage('checkout-page')">QUERO APROVEITAR AGORA!</button>
+        </div>
+    </div>
+
+    <div id="checkout-page" class="page">
+        <div class="back-btn" onclick="closePage()"><i class="fa-solid fa-chevron-left"></i> VOLTAR</div>
+        <center>
+            <div class="checkout-container">
+                <h2 style="text-align:center; font-size:18px; margin-bottom:25px; color: var(--primary);">DADOS DE ENTREGA</h2>
+                <div style="text-align: left;">
+                    <span class="field-label">Nome Completo</span>
+                    <input type="text" id="nome" class="checkout-input" placeholder="Digite seu nome">
+                    
+                    <span class="field-label">E-mail para rastreio</span>
+                    <input type="email" id="email" class="checkout-input" placeholder="seu@email.com">
+                    
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                        <div>
+                            <span class="field-label">CPF</span>
+                            <input type="tel" class="checkout-input" id="cpf" placeholder="000.000.000-00">
+                        </div>
+                        <div>
+                            <span class="field-label">Celular</span>
+                            <input type="tel" class="checkout-input" id="phone" placeholder="(00) 00000-0000">
+                        </div>
+                    </div>
+
+                    <span class="field-label">CEP</span>
+                    <input type="tel" class="checkout-input" id="cep-final" placeholder="00000-000">
+                    
+                    <span class="field-label">Endereço</span>
+                    <input type="text" id="endereco" class="checkout-input" placeholder="Rua, Avenida...">
+
+                    <div style="display:grid; grid-template-columns: 1fr 2fr; gap:10px;">
+                        <div>
+                            <span class="field-label">Número</span>
+                            <input type="text" id="numero" class="checkout-input" placeholder="Ex: 123">
+                        </div>
+                        <div>
+                            <span class="field-label">Complemento</span>
+                            <input type="text" id="complemento" class="checkout-input" placeholder="Ex: Apto 10">
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-aproveitar" onclick="validarCheckout()">FINALIZAR E PAGAR</button>
+            </div>
+        </center>
+    </div>
+
+    <script>
+        function validarCEP() {
+            const cep = document.getElementById('cep-topo').value;
+            if(cep.length >= 8) {
+                Swal.fire({
+                    title: 'Localização Confirmada!',
+                    text: 'Temos uma loja parceira próxima a você. Entrega via iFood disponível!',
+                    icon: 'success',
+                    confirmButtonText: 'VER PRODUTOS',
+                    confirmButtonColor: '#2E7D32'
+                }).then(() => {
+                    document.getElementById('delivery-msg').style.display = 'flex';
+                });
+            } else {
+                Swal.fire('Ops!', 'Digite um CEP válido.', 'error');
+            }
+        }
+
+        async function buscarGPS() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(async (pos) => {
+                    Swal.fire({ title: 'Buscando Loja...', didOpen: () => { Swal.showLoading() } });
+                    try {
+                        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&format=json`);
+                        const data = await res.json();
+                        const cidade = data.address.city || data.address.town || "sua região";
+                        Swal.fire({
+                            title: 'Entrega Disponível!',
+                            html: `Identificamos que você está em <b>${cidade}</b>. Aproveite a entrega via iFood!`,
+                            icon: 'success',
+                            confirmButtonColor: '#2E7D32'
+                        }).then(() => {
+                            document.getElementById('cidade-txt').innerHTML = `<b>Loja em ${cidade} encontrada!</b>`;
+                            document.getElementById('delivery-msg').style.display = 'flex';
+                        });
+                    } catch (e) { validarCEP(); }
+                });
+            }
+        }
+
+        function verDetalhes(nome, preco, precoAntigo, img) {
+            document.getElementById('detail-img').src = img;
+            document.getElementById('detail-title').innerText = nome;
+            document.getElementById('p-antigo').innerText = `R$ ${precoAntigo}`;
+            openPage('product-detail');
+        }
+
+        function openPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.getElementById('home-content').style.display = 'none';
+            window.scrollTo(0,0);
+        }
+
+        function closePage() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('home-content').style.display = 'block';
+        }
+        
+        function validarCheckout() {
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const cpf = document.getElementById('cpf').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const cep = document.getElementById('cep-final').value.trim();
+            const endereco = document.getElementById('endereco').value.trim();
+            const numero = document.getElementById('numero').value.trim();
+
+            if (!nome || !email || !cpf || !phone || !cep || !endereco || !numero) {
+                Swal.fire({
+                    title: 'Atenção!',
+                    text: 'Por favor, preencha todos os campos obrigatórios para finalizar a compra.',
+                    icon: 'warning',
+                    confirmButtonColor: '#2E7D32'
+                });
+                return;
+            }
+
+            // Redireciona para o link de pagamento se tudo estiver preenchido
+            window.location.href = 'https://compraseguraonline.org.ua/c/739ef05081';
+        }
+
+        // Máscaras
+        document.getElementById('cpf').addEventListener('input', e => {
+            let v = e.target.value.replace(/\D/g,"");
+            v = v.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");
+            e.target.value = v;
+        });
+        document.getElementById('phone').addEventListener('input', e => {
+            let v = e.target.value.replace(/\D/g,"");
+            v = v.replace(/^(\d{2})(\d)/g,"($1) $2").replace(/(\d)(\d{4})$/,"$1-$2");
+            e.target.value = v;
+        });
+    </script>
+</body>
+</html>
+
+
